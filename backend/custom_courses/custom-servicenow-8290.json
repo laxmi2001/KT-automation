@@ -1,0 +1,63 @@
+{
+  "id": "custom-servicenow-8290",
+  "title": "ServiceNow: ServiceNow Emergency Production Patch",
+  "tool": "ServiceNow",
+  "icon": "book-open",
+  "badge": "AI Ingested",
+  "category": "Change Management",
+  "description": "AI-generated Knowledge Transfer course generated from internal SOP: ServiceNow Emergency Production Patch",
+  "duration": "4 mins",
+  "level": "Intermediate",
+  "modules": [
+    {
+      "id": "custom-servicenow-8290-mod-1",
+      "title": "Module 1: ServiceNow Emergency Production Patch",
+      "summary": "Standardized operational guide and hands-on runbook for ServiceNow.",
+      "slides": [
+        {
+          "slide_id": "custom-servicenow-8290-slide-1",
+          "title": "ServiceNow Standard Operation - Part 1",
+          "subtitle": "Key technical protocols and escalation paths for ServiceNow",
+          "content_type": "concept",
+          "bullets": [
+            "ServiceNow Emergency Production Patch SOP:\n    When applying hotfixes to critical production databases, an Emergency Change Request (RFC) must be logged immediately",
+            "The engineer must document the exact listener restart commands in the implementation plan",
+            "A tested rollback configuration must be detailed in the backout plan to ensure immediate recovery if latencies spike"
+          ],
+          "diagram": "incident_flow",
+          "narration": "In this section covering ServiceNow, we review the critical operating procedures. ServiceNow Emergency Production Patch SOP:\n    When applying hotfixes to critical production databases, an Emergency Change Request (RFC) must be logged immediately.\n    The engineer must document the exact listener restart commands in the implementation plan.\n    A tested rollba. Make sure to adhere to these guidelines during live triage."
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-custom-servicenow-8290",
+      "title": "Lab: Hands-on Execution of ServiceNow Emergency Production Patch",
+      "difficulty": "Hands-On Practical",
+      "estimated_minutes": 5,
+      "scenario": "Execute the standard configuration procedure for ServiceNow according to the ingested SOP guidelines.",
+      "tool_type": "servicenow",
+      "objectives": [
+        {
+          "id": "obj_step_1",
+          "title": "Configure Primary ServiceNow Parameter",
+          "description": "Populate the primary resource identifier specified in the SOP.",
+          "field": "primary_config",
+          "expected": "configured",
+          "match_type": "contains",
+          "hint": "Set the configuration parameter to an active value."
+        },
+        {
+          "id": "obj_step_2",
+          "title": "Verify Audit Notes",
+          "description": "Document operational execution in the task record.",
+          "field": "audit_notes",
+          "expected": "verified",
+          "match_type": "contains",
+          "hint": "Provide verification documentation."
+        }
+      ]
+    }
+  ]
+}

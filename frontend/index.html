@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KT-Genius • Autonomous AI Knowledge Transfer & Hands-On Sandbox</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            snPrimary: '#1F3A52',
+            snAccent: '#293E40',
+            snGreen: '#30A46C',
+            snYellow: '#F1A23A',
+            snRed: '#E5484D',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="h-full bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col overflow-hidden">
+
+  <!-- Top Global Header -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex items-center justify-between shadow-sm z-20">
+    <div class="flex items-center space-x-4">
+      <div class="flex items-center space-x-2">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-1.5">
+            <span class="font-extrabold text-base tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">KT-Genius</span>
+            <span class="text-[10px] bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 px-1.5 py-0.2 rounded font-semibold border border-blue-200 dark:border-blue-800">AI PRO</span>
+          </div>
+          <p class="text-[10px] text-slate-400 hidden sm:block">Automated Voice KT & Digital-Twin Sandbox</p>
+        </div>
+      </div>
+
+      <!-- Course & Tool Selector -->
+      <div class="flex items-center space-x-2 border-l border-slate-200 dark:border-slate-700 pl-4">
+        <span class="text-xs text-slate-400 hidden md:inline">Active Course:</span>
+        <select id="courseSelectorDropdown" class="bg-slate-100 dark:bg-slate-800 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500">
+          <!-- Populated dynamically -->
+        </select>
+        <span id="activeCourseBadge" class="hidden sm:inline-block text-[10px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-2 py-0.5 rounded font-bold border border-emerald-300 dark:border-emerald-800">
+          ITSM Certified
+        </span>
+      </div>
+    </div>
+
+    <!-- Center Tab Navigation -->
+    <nav class="hidden lg:flex items-center space-x-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium">
+      <button data-tab="classroom" class="nav-tab-btn bg-blue-600 text-white shadow px-3.5 py-1.5 rounded-lg flex items-center space-x-1.5 transition">
+        <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+        <span>Masterclass</span>
+      </button>
+      <button data-tab="sandbox" class="nav-tab-btn text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 px-3.5 py-1.5 rounded-lg flex items-center space-x-1.5 transition">
+        <i data-lucide="cpu" class="w-4 h-4"></i>
+        <span>Digital-Twin Sandbox</span>
+      </button>
+      <button data-tab="drill" class="nav-tab-btn text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 px-3.5 py-1.5 rounded-lg flex items-center space-x-1.5 transition">
+        <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500"></i>
+        <span>Chaos Outage Drill</span>
+      </button>
+      <button data-tab="studio" class="nav-tab-btn text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 px-3.5 py-1.5 rounded-lg flex items-center space-x-1.5 transition">
+        <i data-lucide="wand-2" class="w-4 h-4 text-purple-500"></i>
+        <span>AI KT Studio</span>
+      </button>
+    </nav>
+
+    <!-- Right Controls: XP & Doubt Tutor Button -->
+    <div class="flex items-center space-x-3">
+      <!-- User XP -->
+      <div class="flex items-center space-x-1.5 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 px-2.5 py-1 rounded-lg text-xs font-bold text-amber-700 dark:text-amber-300 shadow-sm">
+        <i data-lucide="award" class="w-4 h-4 text-amber-500"></i>
+        <span id="userXPValue">120 XP</span>
+      </div>
+
+      <!-- Raise Hand (Ask Doubt) Interrupt Button -->
+      <button id="raiseHandBtn" class="bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow flex items-center space-x-1.5 transition transform active:scale-95">
+        <span class="text-sm">✋</span>
+        <span class="hidden sm:inline">Raise Hand</span>
+        <span class="text-[10px] bg-black/20 px-1.5 py-0.2 rounded font-mono">Pause & Ask</span>
+      </button>
+
+      <!-- Toggle Doubt Drawer -->
+      <button id="openDoubtTutorBtn" class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 p-2 rounded-lg border border-slate-300 dark:border-slate-700 shadow-sm relative">
+        <i data-lucide="bot" class="w-4 h-4 text-indigo-500"></i>
+        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Emergency Alert Banner (Shown during Chaos Outage Drill) -->
+  <div id="drillBanner" class="hidden bg-red-950 text-white border-b-2 border-red-500 px-4 py-2 flex items-center justify-between text-xs transition z-10">
+    <div class="flex items-center space-x-3">
+      <span class="text-xl animate-bounce">🚨</span>
+      <div>
+        <div class="font-bold text-red-200 flex items-center gap-2">
+          <span id="drillTitle">SEV-1 Critical Outage Drill</span>
+          <span id="drillSeverity" class="bg-red-600 text-white text-[10px] px-2 py-0.5 rounded font-mono font-bold">P1 - Critical</span>
+        </div>
+        <p id="drillDescription" class="text-slate-300 text-[11px] line-clamp-1">Simulated emergency alert active. Complete triage before SLA expires.</p>
+      </div>
+    </div>
+    <div class="flex items-center space-x-3">
+      <div class="flex items-center space-x-1 bg-black/40 px-3 py-1 rounded font-mono font-bold text-sm">
+        <i data-lucide="timer" class="w-4 h-4 text-red-400"></i>
+        <span id="drillTimer" class="text-red-400">03:00</span>
+      </div>
+      <button id="btnSubmitDrill" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded font-bold shadow text-xs">
+        Submit Triage Under SLA
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Multi-View Body -->
+  <main class="flex-1 overflow-hidden relative">
+
+    <!-- VIEW 1: MASTERCLASS CLASSROOM -->
+    <section id="view-classroom" class="view-panel h-full flex flex-col md:flex-row overflow-hidden">
+      <!-- Left Modules Sidebar -->
+      <aside class="w-full md:w-64 bg-slate-50 dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-3 overflow-y-auto flex flex-col justify-between text-xs">
+        <div>
+          <div class="flex items-center justify-between mb-3 px-1">
+            <h3 class="font-bold text-slate-800 dark:text-slate-200 text-xs">Course Curriculum</h3>
+            <span id="slideCounter" class="text-[11px] text-slate-400 font-mono">Slide 1 of 5</span>
+          </div>
+          <div id="classroomModulesSidebar" class="space-y-3">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+          <label class="flex items-center space-x-2 text-[11px] text-slate-500 cursor-pointer">
+            <input type="checkbox" id="autoPlayNarrationCheckbox" checked class="rounded text-blue-600 focus:ring-0">
+            <span>Auto-play audio on slide change</span>
+          </label>
+          <label class="flex items-center space-x-2 text-[11px] text-slate-500 cursor-pointer">
+            <input type="checkbox" id="autoAdvanceCheckbox" class="rounded text-blue-600 focus:ring-0">
+            <span>Auto-advance slide when done</span>
+          </label>
+        </div>
+      </aside>
+
+      <!-- Center Masterclass Canvas -->
+      <div class="flex-1 flex flex-col overflow-hidden bg-white dark:bg-slate-950">
+        <!-- Slide Content Area -->
+        <div class="flex-1 overflow-y-auto p-6 space-y-5">
+          <!-- Slide Title & Breadcrumb -->
+          <div class="border-b pb-3 border-slate-200 dark:border-slate-800 flex items-start justify-between">
+            <div>
+              <div class="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-1" id="activeCourseTitle">
+                ServiceNow ITSM Masterclass
+              </div>
+              <h1 id="slideTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                Loading slide...
+              </h1>
+              <p id="slideSubtitle" class="text-xs text-slate-500 mt-1">
+                Theoretical foundation and enterprise workflows
+              </p>
+            </div>
+            <button onclick="window.app.switchTab('sandbox')" class="hidden sm:flex items-center space-x-1.5 text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium shadow-sm transition">
+              <span>Open Hands-On Lab</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <!-- Slide Concept Cards with Karaoke Highlights -->
+          <div id="slideBulletsContainer" class="space-y-3">
+            <!-- Populated dynamically with .slide-bullet-item -->
+          </div>
+
+          <!-- Interactive Diagram Canvas -->
+          <div id="slideDiagramContainer" class="pt-2">
+            <!-- Dynamic architecture diagram / matrix -->
+          </div>
+
+          <!-- Live Spoken Transcript Preview -->
+          <div class="p-3 bg-slate-50 dark:bg-slate-900/60 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
+            <div class="flex items-center justify-between text-slate-400 font-semibold mb-1 text-[11px]">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-blue-500"></i>
+                <span>Spoken Voice Script</span>
+              </span>
+              <span class="text-[10px] text-slate-400">Neural TTS</span>
+            </div>
+            <p id="slideNarrationTranscript" class="text-slate-600 dark:text-slate-300 leading-relaxed italic text-[11px]">
+              Narration transcript will stream here as the audio instructor speaks...
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Audio & Narration Bar -->
+        <div class="bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg z-10">
+          <!-- Audio Progress Bar Line -->
+          <div class="absolute -top-0.5 left-0 w-full h-1 bg-slate-200 dark:bg-slate-800">
+            <div id="audioProgressBar" class="h-full bg-blue-600 transition-all duration-200" style="width: 0%"></div>
+          </div>
+
+          <!-- Controls Left: Play/Pause + Visualizer -->
+          <div class="flex items-center space-x-3 w-full sm:w-auto justify-between sm:justify-start">
+            <button id="playNarrationBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-4 py-2 rounded-xl text-xs flex items-center space-x-2 shadow-md transition active:scale-95">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>Play Lesson Audio</span>
+            </button>
+
+            <!-- Dancing Audio Waveform Bars -->
+            <div class="flex items-center space-x-1 h-6 px-2 bg-slate-200/50 dark:bg-slate-800/50 rounded-lg">
+              <div class="waveform-bar w-1 bg-blue-500 rounded-full" style="height: 6px;"></div>
+              <div class="waveform-bar w-1 bg-indigo-500 rounded-full" style="height: 6px;"></div>
+              <div class="waveform-bar w-1 bg-blue-500 rounded-full" style="height: 6px;"></div>
+              <div class="waveform-bar w-1 bg-purple-500 rounded-full" style="height: 6px;"></div>
+              <div class="waveform-bar w-1 bg-indigo-500 rounded-full" style="height: 6px;"></div>
+            </div>
+          </div>
+
+          <!-- Controls Center: Voice & Speed Selector -->
+          <div class="flex items-center space-x-2 text-xs">
+            <div class="flex items-center space-x-1">
+              <span class="text-slate-400 text-[11px]">Voice:</span>
+              <select id="audioVoiceSelect" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs">
+                <option value="aria">Aria (US Female)</option>
+                <option value="guy">Guy (US Architect)</option>
+                <option value="sonia">Sonia (UK Executive)</option>
+                <option value="christopher">Christopher (US Engineer)</option>
+              </select>
+            </div>
+            <div class="flex items-center space-x-1">
+              <span class="text-slate-400 text-[11px]">Speed:</span>
+              <select id="audioSpeedSelect" class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs">
+                <option value="0.85">0.85x</option>
+                <option value="1.0" selected>1.0x</option>
+                <option value="1.25">1.25x</option>
+                <option value="1.5">1.5x</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Controls Right: Slide Navigation -->
+          <div class="flex items-center space-x-2 w-full sm:w-auto justify-end">
+            <button id="btnPrevSlide" class="p-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 shadow-sm text-xs flex items-center gap-1">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span class="hidden md:inline">Prev</span>
+            </button>
+            <button id="btnNextSlide" class="px-3 py-2 rounded-lg bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 text-xs font-semibold flex items-center gap-1 shadow-sm">
+              <span>Next Slide</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DIGITAL-TWIN SANDBOX -->
+    <section id="view-sandbox" class="view-panel hidden h-full flex flex-col lg:flex-row overflow-hidden">
+      <!-- Left Proctor & Checklist Drawer -->
+      <aside class="w-full lg:w-80 bg-slate-50 dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 p-4 overflow-y-auto flex flex-col justify-between text-xs">
+        <div class="space-y-3">
+          <!-- Multi-Lab Selector Tabs -->
+          <div>
+            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block mb-1">Select Hands-On Lab</span>
+            <div id="labSelectorTabs" class="flex flex-wrap gap-1.5 pb-2 border-b border-slate-200 dark:border-slate-800">
+              <!-- Dynamically populated lab tabs -->
+            </div>
+          </div>
+
+          <!-- Lab Scenario Header -->
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] uppercase font-bold text-blue-600 dark:text-blue-400">Live AI Proctor</span>
+              <span id="labStatusBadge" class="text-[10px] bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 px-1.5 py-0.2 rounded font-mono font-bold">READY</span>
+            </div>
+            <h2 id="labTitle" class="text-sm font-bold text-slate-800 dark:text-slate-100 leading-snug">
+              Lab 1: Triage Database Outage (P1 Incident)
+            </h2>
+            <p id="labScenario" class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+              Loading enterprise scenario...
+            </p>
+          </div>
+
+          <!-- Dynamic Proctor Status Alert Banner -->
+          <div id="proctorStatusBanner" class="hidden p-3 rounded-xl text-xs font-medium space-y-1.5 transition shadow-sm">
+            <!-- Dynamically populated with success / hint messages -->
+          </div>
+
+          <!-- Real-Time Score Bar -->
+          <div class="p-3 bg-white dark:bg-slate-850 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-1.5">
+            <div class="flex justify-between font-semibold text-[11px]">
+              <span class="text-slate-700 dark:text-slate-300">Live Lab Accuracy</span>
+              <span id="proctorScoreText" class="text-blue-600 dark:text-blue-400 font-mono">0% Accuracy</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+              <div id="proctorScoreBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Objectives Checklist -->
+          <div class="space-y-2">
+            <div class="font-bold text-slate-700 dark:text-slate-300 text-xs flex items-center justify-between">
+              <span>Required Objectives</span>
+              <span class="text-[10px] text-slate-400">Auto-Validated</span>
+            </div>
+            <div id="labObjectivesList" class="space-y-2">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Proctor Action Buttons -->
+        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2">
+          <button id="btnProctorValidate" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg text-xs shadow flex items-center justify-center space-x-1.5">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span>Validate Lab Submission</span>
+          </button>
+          <button id="btnAIHint" class="w-full bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-800 font-semibold py-1.5 rounded-lg text-xs flex items-center justify-center space-x-1.5">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+            <span>Get AI Proctor Hint</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Digital-Twin Interactive Tool UI -->
+      <div class="flex-1 p-4 overflow-hidden bg-slate-200 dark:bg-slate-950">
+        <!-- Injected ServiceNow Sandbox -->
+        <div id="snSandboxContainer" class="h-full"></div>
+        <!-- Injected Jira Sandbox (when Jira course loaded) -->
+        <div id="jiraSandboxContainer" class="h-full hidden"></div>
+        <!-- Injected Salesforce Sandbox -->
+        <div id="sfSandboxContainer" class="h-full hidden"></div>
+        <!-- Injected Universal Custom Tool Sandbox -->
+        <div id="genericSandboxContainer" class="h-full hidden"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CHAOS OUTAGE DRILL -->
+    <section id="view-drill" class="view-panel hidden h-full p-6 overflow-y-auto">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 bg-red-100 dark:bg-red-950 text-red-600 rounded-2xl mx-auto flex items-center justify-center text-2xl shadow">
+            🚨
+          </div>
+          <h1 class="text-2xl font-black text-slate-900 dark:text-white">
+            Enterprise Chaos Outage Simulator
+          </h1>
+          <p class="text-xs text-slate-500 max-w-xl mx-auto">
+            Test your hands-on readiness under real operational pressure. A surprise emergency incident will trigger; you have 3 minutes to triage, compute the priority matrix, and dispatch to the correct resolver queue.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 bg-white dark:bg-slate-850 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900/60 text-blue-600 flex items-center justify-center">
+              <i data-lucide="clock" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-bold text-xs">Strict 180s Time Limit</h3>
+            <p class="text-[11px] text-slate-500">Every second counts. SLA clocks start ticking immediately upon incident alert generation.</p>
+          </div>
+          <div class="p-4 bg-white dark:bg-slate-850 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/60 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-bold text-xs">ITIL Compliance Proctor</h3>
+            <p class="text-[11px] text-slate-500">AI validates that you don't breach SLA thresholds or bypass the ITIL priority calculation matrix.</p>
+          </div>
+          <div class="p-4 bg-white dark:bg-slate-850 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-purple-100 dark:bg-purple-900/60 text-purple-600 flex items-center justify-center">
+              <i data-lucide="award" class="w-4 h-4"></i>
+            </div>
+            <h3 class="font-bold text-xs">Incident Commander Badge</h3>
+            <p class="text-[11px] text-slate-500">Passing the drill awards an official verifiable certificate and +250 XP to your profile.</p>
+          </div>
+        </div>
+
+        <div class="p-6 bg-gradient-to-r from-red-600 to-rose-700 rounded-2xl text-white shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-extrabold">Ready to simulate an enterprise outage?</h2>
+            <p class="text-xs text-red-100 mt-1">Make sure you have reviewed ServiceNow Incident Priority Matrix formulas.</p>
+          </div>
+          <button id="btnStartDrill" class="bg-white hover:bg-slate-100 text-red-700 font-extrabold px-6 py-2.5 rounded-xl text-xs shadow-lg transition active:scale-95 flex items-center gap-2">
+            <span>Start 3-Minute Drill Now</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: AI KT STUDIO -->
+    <section id="view-studio" class="view-panel hidden h-full p-6 overflow-y-auto">
+      <div class="max-w-3xl mx-auto space-y-5">
+        <div>
+          <span class="text-[10px] font-bold text-purple-600 uppercase tracking-wider">Course Ingestion Engine</span>
+          <h1 class="text-2xl font-black text-slate-900 dark:text-white">
+            AI KT Studio • Convert Any SOP to an Interactive Masterclass
+          </h1>
+          <p class="text-xs text-slate-500 mt-1">
+            Paste any internal runbook, SOP document, or documentation text. The AI engine automatically generates slides, spoken voice scripts, and interactive hands-on lab tasks.
+          </p>
+        </div>
+
+        <!-- Sample SOP Presets -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Quick SOP Templates:</label>
+          <div class="flex flex-wrap gap-2">
+            <button data-template="snow_chg" class="sop-template-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 flex items-center gap-1.5">
+              <span>⚡ ServiceNow Emergency Change (RFC)</span>
+            </button>
+            <button data-template="snow" class="sop-template-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 flex items-center gap-1.5">
+              <span>📋 ServiceNow Major Incident RCA</span>
+            </button>
+            <button data-template="sf" class="sop-template-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 flex items-center gap-1.5">
+              <span>💼 Salesforce B2B Deal Conversion</span>
+            </button>
+            <button data-template="jira" class="sop-template-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 flex items-center gap-1.5">
+              <span>🎯 Jira Sprint Planning & Story Points</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Studio Form -->
+        <div class="bg-white dark:bg-slate-850 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block font-semibold mb-1">SOP / Masterclass Title</label>
+              <input id="studioSopTitle" type="text" placeholder="e.g. ServiceNow Emergency Production Patch SOP" 
+                     class="w-full bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-300 dark:border-slate-700">
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Tool / Platform</label>
+              <input id="studioToolName" type="text" placeholder="e.g. ServiceNow, Jira, Salesforce" 
+                     class="w-full bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-300 dark:border-slate-700">
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1">Category</label>
+            <input id="studioCategory" type="text" value="Cloud & Infrastructure" 
+                   class="w-full bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-300 dark:border-slate-700">
+          </div>
+
+          <div>
+            <label class="block font-semibold mb-1">Raw SOP / Runbook Content</label>
+            <textarea id="studioRawText" rows="6" placeholder="Paste the technical procedure, commands, prerequisites, and escalation rules here..." 
+                      class="w-full bg-white dark:bg-slate-900 p-3 rounded-lg border border-slate-300 dark:border-slate-700 font-mono text-xs leading-relaxed"></textarea>
+          </div>
+
+          <div id="studioStatus" class="hidden"></div>
+
+          <button id="btnGenerateCourse" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold py-2.5 rounded-xl shadow-lg text-xs flex items-center justify-center space-x-2">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Generate AI Knowledge Transfer Course with Labs</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Context-Aware AI Doubt Tutor Floating Drawer -->
+  <aside id="doubtTutorDrawer" class="fixed top-0 right-0 w-full sm:w-96 h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Drawer Header -->
+    <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-850">
+      <div class="flex items-center space-x-2">
+        <div class="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shadow">
+          AI
+        </div>
+        <div>
+          <h3 class="font-bold text-xs text-slate-800 dark:text-slate-100">KT Doubt Tutor</h3>
+          <p class="text-[10px] text-slate-400">Grounded in active slide & ITIL SOP</p>
+        </div>
+      </div>
+      <button id="closeDoubtTutorBtn" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Quick Question Chips -->
+    <div class="p-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 overflow-x-auto whitespace-nowrap space-x-1.5 text-[10px]">
+      <button data-query="Why is Priority Critical for Impact High and Urgency High?" class="doubt-quick-chip bg-white dark:bg-slate-800 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 dark:border-slate-700 px-2 py-1 rounded-full text-slate-700 dark:text-slate-300 transition">
+        ⚡ Priority Formula?
+      </button>
+      <button data-query="What is the difference between Work Notes and Additional Comments?" class="doubt-quick-chip bg-white dark:bg-slate-800 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 dark:border-slate-700 px-2 py-1 rounded-full text-slate-700 dark:text-slate-300 transition">
+        🔒 Work Notes vs Comments?
+      </button>
+      <button data-query="What is the difference between Incident and Problem in ITIL?" class="doubt-quick-chip bg-white dark:bg-slate-800 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 dark:border-slate-700 px-2 py-1 rounded-full text-slate-700 dark:text-slate-300 transition">
+        ❓ Incident vs Problem?
+      </button>
+      <button data-query="How does CMDB CI mapping determine blast radius?" class="doubt-quick-chip bg-white dark:bg-slate-800 hover:bg-blue-50 hover:text-blue-600 border border-slate-200 dark:border-slate-700 px-2 py-1 rounded-full text-slate-700 dark:text-slate-300 transition">
+        🗺️ CMDB Blast Radius?
+      </button>
+    </div>
+
+    <!-- Chat Messages Feed -->
+    <div id="doubtChatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3">
+      <div class="flex items-start space-x-2 max-w-[90%]">
+        <div class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold mt-0.5">
+          AI
+        </div>
+        <div class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs rounded-2xl rounded-tl-none p-3 shadow-sm">
+          Hello! I am your AI Teaching Assistant for this Knowledge Transfer session. Ask any question about ServiceNow incident flows, Change Requests (RFCs), Jira Scrum boards, or click <strong>Raise Hand</strong> while playing the lesson to pause and get instant clarification.
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Bar with Voice Microphone -->
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <div class="flex items-center space-x-1.5 bg-slate-100 dark:bg-slate-800 rounded-xl px-2 py-1.5 border border-slate-300 dark:border-slate-700 focus-within:ring-1 focus-within:ring-blue-500">
+        <button id="doubtMicBtn" title="Speak into microphone" class="p-1 rounded text-slate-400 hover:text-red-500 transition">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+        </button>
+        <input id="doubtInput" type="text" placeholder="Ask a doubt about this KT lesson..." class="flex-1 bg-transparent border-none text-xs focus:outline-none text-slate-800 dark:text-slate-100">
+        <button id="doubtSendBtn" class="bg-blue-600 hover:bg-blue-700 text-white p-1 rounded-lg shadow">
+          <i data-lucide="send" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Lab Completion Modal -->
+  <div id="labCompletionModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full mx-auto flex items-center justify-center text-3xl shadow">
+        🎉
+      </div>
+      <div>
+        <h3 id="completionTitle" class="text-xl font-extrabold text-slate-900 dark:text-white">Hands-On Lab Completed!</h3>
+        <p id="completionScoreDetail" class="text-xs text-slate-500 mt-1">
+          You earned +100 XP and successfully configured the ServiceNow incident according to ITIL SLA specifications.
+        </p>
+      </div>
+      <div id="completionChecklist" class="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl text-xs space-y-1 text-left font-mono">
+        <div class="text-emerald-600 font-bold">✓ 100% Objectives Verified & Passed</div>
+        <div class="text-emerald-600 font-bold">✓ ITIL Compliance Validated</div>
+      </div>
+      <div class="space-y-2 pt-2">
+        <button id="btnProceedNext" onclick="window.app.nextLabOrSession()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow-lg flex items-center justify-center space-x-1.5 transition active:scale-95">
+          <span id="btnProceedNextText">Proceed to Next Session →</span>
+        </button>
+        <button onclick="document.getElementById('labCompletionModal').classList.add('hidden')" class="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-300 font-semibold py-2 rounded-xl text-xs transition">
+          Stay & Explore Sandbox
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outage Drill Result Modal -->
+  <div id="drillResultModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div id="drillModalContent" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <!-- Injected by OutageDrill class -->
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/static/js/audio_player.js"></script>
+  <script src="/static/js/sandbox_servicenow.js"></script>
+  <script src="/static/js/sandbox_jira.js"></script>
+  <script src="/static/js/sandbox_salesforce.js"></script>
+  <script src="/static/js/sandbox_generic.js"></script>
+  <script src="/static/js/doubt_tutor.js"></script>
+  <script src="/static/js/course_studio.js"></script>
+  <script src="/static/js/outage_drill.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script>
+    // Initialize Lucide icons on load
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

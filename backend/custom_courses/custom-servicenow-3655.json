@@ -1,0 +1,62 @@
+{
+  "id": "custom-servicenow-3655",
+  "title": "ServiceNow: ServiceNow Database Cluster Outage Recovery SOP",
+  "tool": "ServiceNow",
+  "icon": "book-open",
+  "badge": "AI Ingested",
+  "category": "Change Management",
+  "description": "AI-generated Knowledge Transfer course generated from internal SOP: ServiceNow Database Cluster Outage Recovery SOP",
+  "duration": "4 mins",
+  "level": "Intermediate",
+  "modules": [
+    {
+      "id": "custom-servicenow-3655-mod-1",
+      "title": "Module 1: ServiceNow Database Cluster Outage Recovery SOP",
+      "summary": "Standardized operational guide and hands-on runbook for ServiceNow.",
+      "slides": [
+        {
+          "slide_id": "custom-servicenow-3655-slide-1",
+          "title": "ServiceNow Standard Operation - Part 1",
+          "subtitle": "Key technical protocols and escalation paths for ServiceNow",
+          "content_type": "concept",
+          "bullets": [
+            "When the database cluster experiences unexpected connection timeouts, raise an Emergency Change Request RFC",
+            "Run the listener diagnostic commands and execute the approved rollback plan if errors persist"
+          ],
+          "diagram": "incident_flow",
+          "narration": "In this section covering ServiceNow, we review the critical operating procedures. When the database cluster experiences unexpected connection timeouts, raise an Emergency Change Request RFC. Run the listener diagnostic commands and execute the approved rollback plan if errors persist.. Make sure to adhere to these guidelines during live triage."
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "lab-custom-servicenow-3655",
+      "title": "Lab: Hands-on Execution of ServiceNow Database Cluster Outage Recovery SOP",
+      "difficulty": "Hands-On Practical",
+      "estimated_minutes": 5,
+      "scenario": "Execute the standard configuration procedure for ServiceNow according to the ingested SOP guidelines.",
+      "tool_type": "servicenow",
+      "objectives": [
+        {
+          "id": "obj_step_1",
+          "title": "Configure Primary ServiceNow Parameter",
+          "description": "Populate the primary resource identifier specified in the SOP.",
+          "field": "primary_config",
+          "expected": "configured",
+          "match_type": "contains",
+          "hint": "Set the configuration parameter to an active value."
+        },
+        {
+          "id": "obj_step_2",
+          "title": "Verify Audit Notes",
+          "description": "Document operational execution in the task record.",
+          "field": "audit_notes",
+          "expected": "verified",
+          "match_type": "contains",
+          "hint": "Provide verification documentation."
+        }
+      ]
+    }
+  ]
+}

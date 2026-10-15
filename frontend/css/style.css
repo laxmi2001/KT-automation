@@ -1,0 +1,92 @@
+/* Custom styles for KT-Genius platform */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --sn-primary: #1F3A52;
+  --sn-accent: #293E40;
+  --sn-green: #30A46C;
+  --sn-green-bg: #EBF8F2;
+  --sn-yellow: #F1A23A;
+  --sn-red: #E5484D;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}
+
+/* Audio Visualizer Waves */
+.waveform-bar {
+  transition: height 0.15s ease-in-out;
+}
+
+@keyframes pulse-wave {
+  0%, 100% { height: 6px; }
+  50% { height: 28px; }
+}
+
+.animate-wave-1 { animation: pulse-wave 0.8s infinite ease-in-out; }
+.animate-wave-2 { animation: pulse-wave 1.1s infinite ease-in-out 0.2s; }
+.animate-wave-3 { animation: pulse-wave 0.7s infinite ease-in-out 0.4s; }
+.animate-wave-4 { animation: pulse-wave 1.3s infinite ease-in-out 0.1s; }
+.animate-wave-5 { animation: pulse-wave 0.9s infinite ease-in-out 0.3s; }
+
+/* Active slide glow */
+.active-slide-item {
+  border-left: 3px solid #3b82f6;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.01) 100%);
+  transform: translateX(4px);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ServiceNow simulated styles */
+.sn-work-notes {
+  background-color: #FFFDF0;
+  border-left: 4px solid #F1A23A;
+}
+
+.sn-customer-comments {
+  background-color: #FFFFFF;
+  border-left: 4px solid #3B82F6;
+}
+
+/* Glassmorphism overlays */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+/* Drill alert pulse */
+@keyframes emergency-pulse {
+  0%, 100% { border-color: rgba(239, 68, 68, 0.8); box-shadow: 0 0 15px rgba(239, 68, 68, 0.3); }
+  50% { border-color: rgba(239, 68, 68, 0.3); box-shadow: 0 0 5px rgba(239, 68, 68, 0.1); }
+}
+
+.emergency-glow {
+  animation: emergency-pulse 1.5s infinite;
+}
